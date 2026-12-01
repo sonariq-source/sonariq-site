@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service status — Sonariq</title>
+<meta name="description" content="Live status for Sonariq services, checked in real time from the server.">
+<meta name="theme-color" content="#0d0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='10' width='3.2' height='12' rx='1.6' fill='%23a3e635'/%3E%3Crect x='9.2' y='5' width='3.2' height='22' rx='1.6' fill='%234ade80'/%3E%3Crect x='14.4' y='1' width='3.2' height='30' rx='1.6' fill='%23ffffff'/%3E%3Crect x='19.6' y='8' width='3.2' height='16' rx='1.6' fill='%2334d399'/%3E%3Crect x='24.8' y='4' width='3.2' height='24' rx='1.6' fill='%234ade80'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a3e635"/><stop offset="0.5" stop-color="#4ade80"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Sonariq home">
+      <svg class="wave" viewBox="0 0 32 32" fill="#fff" aria-hidden="true">
+        <rect x="4" y="10" width="3.2" height="12" rx="1.6"/><rect x="9.2" y="5" width="3.2" height="22" rx="1.6"/><rect x="14.4" y="1" width="3.2" height="30" rx="1.6"/><rect x="19.6" y="8" width="3.2" height="16" rx="1.6"/><rect x="24.8" y="4" width="3.2" height="24" rx="1.6"/>
+      </svg>
+      Sonariq
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#features">Features</a>
+      <a href="/#together">Listen Together</a>
+      <a href="/#share">Share</a>
+      <a href="/#download">Download</a>
+      <a href="/status">Status</a>
+    </nav>
+    <button class="burger" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu">
+  <a href="/#features">Features</a>
+  <a href="/#together">Listen Together</a>
+  <a href="/#share">Share</a>
+  <a href="/#download">Download</a>
+  <a href="/status">Status</a>
+</div>
+
+<main>
+  <section class="status-section">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div>
+    <div class="wrap status-wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot"></span>Service status</span>
+        <h2>Is Sonariq <span class="grad-text">up right now?</span></h2>
+        <p>Every row below is a real check run from our server at the time shown — nothing here is hard-coded.</p>
+      </div>
+
+      <div id="overall" class="status-banner status-banner--loading" role="status">
+        <span class="status-dot status-dot--unknown" aria-hidden="true"></span>
+        <span id="overall-text">Checking services…</span>
+      </div>
+
+      <div id="status-list" class="status-list" aria-live="polite">
+        <p class="status-loading">Running live checks…</p>
+      </div>
+
+      <div class="status-meta">
+        <p>Last checked: <span id="checked-at">—</span></p>
+        <button id="refresh" class="btn btn-ghost btn-sm" type="button">Refresh now</button>
+      </div>
+      <p class="status-note">This page refreshes automatically every 60 seconds. A service is marked Degraded when it answers but takes longer than 3 seconds, and Down when it does not answer correctly at all.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <svg class="wave" viewBox="0 0 32 32" fill="#fff" aria-hidden="true">
+            <rect x="4" y="10" width="3.2" height="12" rx="1.6"/><rect x="9.2" y="5" width="3.2" height="22" rx="1.6"/><rect x="14.4" y="1" width="3.2" height="30" rx="1.6"/><rect x="19.6" y="8" width="3.2" height="16" rx="1.6"/><rect x="24.8" y="4" width="3.2" height="24" rx="1.6"/>
+          </svg>
+          Sonariq
+        </a>
+        <p>A free, open-source music player by Sonariq studio — for the love of the song.</p>
+      </div>
+      <div class="foot-links">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#together">Listen Together</a>
+        <a href="/#share">Share</a>
+        <a href="/#download">Download</a>
+        <a href="/status">Status</a>
+      </div>
+      <div class="foot-links">
+        <h5>Project</h5>
+        <a href="https://github.com/sonariq-source/Sonariq" target="_blank" rel="noopener">Source code</a>
+        <a href="https://github.com/sonariq-source/Sonariq/releases/latest" target="_blank" rel="noopener">Releases</a>
+      </div>
+      <div class="foot-links">
+        <h5>Support</h5>
+        <a href="https://ko-fi.com/sonariqstudio" target="_blank" rel="noopener">Buy a coffee</a>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Sonariq is free and open-source software by Sonariq studio, released under the GNU General Public License v3.0.</p>
+      <div class="copy"><span>© 2026 Sonariq studio. All rights reserved.</span><span>Made for the love of the song.</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var banner = document.getElementById("overall");
+  var overallText = document.getElementById("overall-text");
+  var list = document.getElementById("status-list");
+  var checkedAt = document.getElementById("checked-at");
+  var labels = { operational: "Operational", degraded: "Degraded", down: "Down" };
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function render(data) {
+    banner.className = "status-banner status-banner--" + data.overall;
+    banner.innerHTML = "";
+    var dot = document.createElement("span");
+    dot.className = "status-dot status-dot--" + data.overall;
+    dot.setAttribute("aria-hidden", "true");
+    banner.appendChild(dot);
+    var text = document.createElement("span");
+    text.textContent = data.overallLabel;
+    banner.appendChild(text);
+
+    list.innerHTML = "";
+    (data.services || []).forEach(function (svc) {
+      var row = document.createElement("div");
+      row.className = "status-row";
+      row.innerHTML =
+        '<span class="status-dot status-dot--' + escapeHtml(svc.status) + '" aria-hidden="true"></span>' +
+        '<span class="status-name">' + escapeHtml(svc.name) + "</span>" +
+        '<span class="status-latency">' + (typeof svc.latencyMs === "number" ? svc.latencyMs + " ms" : "—") + "</span>" +
+        '<span class="status-label status-label--' + escapeHtml(svc.status) + '">' + escapeHtml(labels[svc.status] || svc.status) + "</span>";
+      list.appendChild(row);
+    });
+    if (!data.services || data.services.length === 0) {
+      list.innerHTML = '<p class="status-loading">No service results were returned.</p>';
+    }
+    if (data.checkedAt) {
+      checkedAt.textContent = new Date(data.checkedAt).toLocaleString();
+    }
+  }
+
+  function showUnavailable() {
+    banner.className = "status-banner status-banner--unknown";
+    banner.innerHTML = '<span class="status-dot status-dot--unknown" aria-hidden="true"></span><span>Status unavailable</span>';
+    list.innerHTML = '<p class="status-loading">We could not run the live checks just now. Please try Refresh in a moment.</p>';
+    checkedAt.textContent = "—";
+  }
+
+  function load() {
+    return fetch("/api/status", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.services) || data.overall === "unknown") { showUnavailable(); return; }
+        render(data);
+      })
+      .catch(showUnavailable);
+  }
+
+  document.getElementById("refresh").addEventListener("click", load);
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
