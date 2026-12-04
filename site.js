@@ -162,4 +162,106 @@
     }).observe(canvas);
     requestAnimationFrame(draw);
   }
+
+  /* ---- Live status pill (hero) ---- */
+  var statusPill = document.getElementById("statusPill");
+  if (statusPill && window.fetch) {
+    fetch("/api/status")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.overall || data.overall === "unknown" || !data.overallLabel) return;
+        var dot = statusPill.querySelector(".status-pill-dot");
+        var text = statusPill.querySelector(".status-pill-text");
+        if (dot) dot.classList.add("is-" + data.overall);
+        if (text) text.textContent = data.overallLabel;
+      })
+      .catch(function () { /* pill keeps its plain "Status" label */ });
+  }
+
+  /* ---- Showcase carousel ---- */
+  var carousel = document.getElementById("showcaseCarousel");
+  if (carousel) {
+    var track = carousel.querySelector(".showcase-track");
+    var slides = carousel.querySelectorAll(".showcase-slide");
+    var dots = carousel.querySelectorAll(".showcase-dot");
+    var idx = 0, timer = null, touchX = null;
+    var goTo = function (n) {
+      idx = (n + slides.length) % slides.length;
+      track.style.transform = "translateX(" + (-100 * idx) + "%)";
+      dots.forEach(function (d, i) { d.classList.toggle("is-active", i === idx); });
+    };
+    var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
+    var start = function () {
+      if (reduced || timer || slides.length < 2) return;
+      timer = setInterval(function () { goTo(idx + 1); }, 6000);
+    };
+    dots.forEach(function (d) {
+      d.addEventListener("click", function () { goTo(parseInt(d.dataset.slide, 10) || 0); });
+    });
+    carousel.addEventListener("mouseenter", stop);
+    carousel.addEventListener("mouseleave", start);
+    carousel.addEventListener("focusin", stop);
+    carousel.addEventListener("focusout", start);
+    carousel.addEventListener("touchstart", function (e) {
+      stop();
+      touchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    carousel.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) goTo(idx + (dx < 0 ? 1 : -1));
+      touchX = null;
+      start();
+    }, { passive: true });
+    goTo(0);
+    start();
+  }
+
+  /* ---- Live latest version (download section) ---- */
+  var versionEl = document.getElementById("latestVersion");
+  if (versionEl && window.fetch) {
+    fetch("https://api.github.com/repos/sonariq-source/Sonariq/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.tag_name) {
+          versionEl.textContent = "Latest release: " + data.tag_name;
+          versionEl.hidden = false;
+        }
+      })
+      .catch(function () { /* stay hidden — never show a guessed version */ });
+  }
+
+  /* ---- FAQ accordion (one open at a time) ---- */
+  var faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector(".faq-q");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var willOpen = !item.classList.contains("open");
+      faqItems.forEach(function (other) {
+        other.classList.remove("open");
+        var ob = other.querySelector(".faq-q");
+        if (ob) ob.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ---- Back to top ---- */
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    var onScrollTop = function () {
+      toTop.classList.toggle("show", window.scrollY > 600);
+    };
+    window.addEventListener("scroll", onScrollTop, { passive: true });
+    onScrollTop();
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  }
 })();
