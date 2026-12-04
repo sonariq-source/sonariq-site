@@ -451,6 +451,17 @@ footer { border-top: 1px solid transparent; border-image: linear-gradient(90deg,
 }
 .showcase-dot.is-active { width: 26px; background: var(--green); box-shadow: 0 0 12px rgba(74, 222, 128, 0.6); }
 
+/* ============ BANNER SECTIONS ============ */
+.banner-section { padding: 58px 0; }
+.banner-section .sec-head { margin-bottom: 34px; }
+.banner-frame {
+  margin: 0; border-radius: 24px; overflow: hidden;
+  border: 1px solid transparent;
+  background: linear-gradient(#07130c, #07130c) padding-box, var(--grad-soft) border-box;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.5), 0 0 70px rgba(74, 222, 128, 0.08);
+}
+.banner-frame img { display: block; width: 100%; height: auto; }
+
 /* ============ STATUS PILL (hero) ============ */
 .status-pill {
   display: inline-flex; align-items: center; gap: 9px;
