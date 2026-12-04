@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Service status — Sonariq</title>
 <meta name="description" content="Live status for Sonariq services, checked in real time from the server.">
-<meta name="theme-color" content="#0d0a12">
+<meta name="theme-color" content="#050d08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -54,22 +54,22 @@
   <section class="status-section">
     <div class="blob blob-1"></div><div class="blob blob-2"></div>
     <div class="wrap status-wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <span class="eyebrow"><span class="dot"></span>Service status</span>
         <h2>Is Sonariq <span class="grad-text">up right now?</span></h2>
         <p>Every row below is a real check run from our server at the time shown — nothing here is hard-coded.</p>
       </div>
 
-      <div id="overall" class="status-banner status-banner--loading" role="status">
+      <div id="overall" class="status-banner status-banner--loading reveal" role="status">
         <span class="status-dot status-dot--unknown" aria-hidden="true"></span>
         <span id="overall-text">Checking services…</span>
       </div>
 
-      <div id="status-list" class="status-list" aria-live="polite">
+      <div id="status-list" class="status-list reveal" aria-live="polite">
         <p class="status-loading">Running live checks…</p>
       </div>
 
-      <div class="status-meta">
+      <div class="status-meta reveal" style="--d:.08s">
         <p>Last checked: <span id="checked-at">—</span></p>
         <button id="refresh" class="btn btn-ghost btn-sm" type="button">Refresh now</button>
       </div>
@@ -80,7 +80,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
+    <div class="foot-grid reveal">
       <div class="foot-brand">
         <a class="brand" href="/">
           <svg class="wave" viewBox="0 0 32 32" fill="#fff" aria-hidden="true">
