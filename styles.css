@@ -422,3 +422,11 @@ footer { border-top: 1px solid var(--stroke); padding: 60px 0 34px; background: 
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ============ SHOWCASE BANNERS ============ */
+.showcase{padding:26px 20px 6px}
+.showcase-frame{position:relative;max-width:1180px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.showcase-img{display:block;width:100%;height:auto}
+.showcase-img.is-second{position:absolute;inset:0;opacity:0;animation:showcaseFade 12s ease-in-out infinite}
+@keyframes showcaseFade{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.showcase-img.is-second{animation:none}}
